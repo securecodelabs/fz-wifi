@@ -5,9 +5,9 @@ ESP-IDF firmware for the official Flipper Zero Wi-Fi Developer Board V1
 client observation and packet recording over USB CDC or the Flipper UART path.
 The companion app can save recordings directly to Flipper's SD card.
 
-This is a source snapshot prepared for public review. It contains no private Git
-history, device recordings, SDK caches or prebuilt firmware. Repository URLs below
-describe the intended public locations; this preparation does not publish them.
+This public repository starts from a reviewed source snapshot with fresh history.
+It contains no private Git history, device recordings, SDK caches or prebuilt
+firmware.
 
 ## Documentation
 
