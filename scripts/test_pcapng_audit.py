@@ -127,13 +127,13 @@ def main():
     # Compile the actual Flipper serializer against stdio, without hardware stubs.
     run([ROOT / '.tools/zig-x86_64-windows-0.14.1/zig.exe', 'cc', '-std=c17',
          '-Wall', '-Wextra', '-Werror', '-pedantic', '-O0',
-         '-I' + str(PROJECTS / 'fz-wifi-companion-public/src'),
-         PROJECTS / 'fz-wifi-companion-public/src/pcapng.c',
-         PROJECTS / 'fz-wifi-companion-public/tests/pcapng_file.c', '-o', c_writer])
-    writer = PROJECTS / 'putty-log2pcap-public/target/release/putty-log2pcap.exe'
-    converter = PROJECTS / 'wifi-cap2hashcat-public/target/release/wifi-cap2hashcat.exe'
+         '-I' + str(PROJECTS / 'fz-wifi-companion/src'),
+         PROJECTS / 'fz-wifi-companion/src/pcapng.c',
+         PROJECTS / 'fz-wifi-companion/tests/pcapng_file.c', '-o', c_writer])
+    writer = PROJECTS / 'putty-log2pcap/target/release/putty-log2pcap.exe'
+    converter = PROJECTS / 'wifi-cap2hashcat/target/release/wifi-cap2hashcat.exe'
     cases = []
-    fixture_path = PROJECTS / 'wifi-cap2hashcat-public/tests/fixtures/security-profiles.txt'
+    fixture_path = PROJECTS / 'wifi-cap2hashcat/tests/fixtures/security-profiles.txt'
     for line in fixture_path.read_text(encoding='utf-8').splitlines():
         if line.startswith('CASE '):
             name, frames = line.split()[1], []
@@ -212,7 +212,7 @@ def main():
     assert not dest.exists() and not Path(str(dest) + '.partial').exists()
     sd_results = []
     for name in ('sd-fixture', 'sd-multi-attempt'):
-        path = PROJECTS / 'fz-wifi-companion-public/.tools/tests' / (name + '.pcapng')
+        path = PROJECTS / 'fz-wifi-companion/.tools/tests' / (name + '.pcapng')
         packets, metadata = inspect_ng(path.read_bytes())
         run([tools['capinfos'], '-I', path])
         report = output / (name + '.report.json')

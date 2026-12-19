@@ -4,7 +4,7 @@
 
 ## Toolchain and build profiles
 
-Firmware and Python scripts use project-local tools. The standalone Rust log exporter beside this repository at `../putty-log2pcap-public/` uses the installed Rust toolchain, with its build artifacts and installed executable under this project's `.tools` directory.
+Firmware and Python scripts use project-local tools. The standalone Rust log exporter beside this repository at `../putty-log2pcap/` uses the installed Rust toolchain, with its build artifacts and installed executable under this project's `.tools` directory.
 
 | Layer | Version / configuration | Defined by |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Firmware and Python scripts use project-local tools. The standalone Rust log exp
 | Firmware compiler | Xtensa ESP32-S2 GCC 14.2.0 in validated installation | Platform toolchain package |
 | Board profile | `esp32-s2-saola-1`, DIO, 40 MHz flash, 4 MB flash settings | [platformio.ini](../platformio.ini) |
 | Host compiler | Zig 0.14.1 `cc`, Windows x64 | [setup-tests.ps1](../scripts/setup-tests.ps1) |
-| Log exporter | Sibling `../putty-log2pcap-public/` Rust project; Rust 1.85+ (validated with 1.99.0) | [setup-log-exporter.ps1](../scripts/setup-log-exporter.ps1); sibling [Cargo manifest](https://github.com/securecodelabs/putty-log2pcap-public/blob/main/Cargo.toml)/lockfile |
+| Log exporter | Sibling `../putty-log2pcap/` Rust project; Rust 1.85+ (validated with 1.99.0) | [setup-log-exporter.ps1](../scripts/setup-log-exporter.ps1); sibling [Cargo manifest](https://github.com/securecodelabs/putty-log2pcap/blob/main/Cargo.toml)/lockfile |
 | USB component | `esp_tinyusb` ^1.7.6, IDF >=5.4 and <5.5 | [component manifest](../main/idf_component.yml), [lockfile](../dependencies.lock) |
 
 The Saola build profile provides compatible ESP32-S2 settings; GPIO and USB behavior are explicitly implemented for the official Flipper board. PSRAM is not enabled. Do not assume another ESP32 family board or another driver archive is interchangeable.
@@ -30,7 +30,7 @@ The Saola build profile provides compatible ESP32-S2 settings; GPIO and USB beha
 
 `common.ps1` places PlatformIO, pip and IDF component caches under `.tools`. Build output and generated compilation databases live under `.pio/build/<profile>`. Generated SDK configurations are not the configuration source; make persistent defaults changes in [sdkconfig.defaults](../sdkconfig.defaults). Dependency/build directories and capture artifacts are ignored by Git.
 
-The full test runner also requires Rust and uses the sibling `../putty-log2pcap-public/` source project. It runs Rust formatting, Clippy and tests, builds a locked release executable, installs it under `.tools/putty-log2pcap`, then runs the C/Python suites against that executable. Cargo build artifacts are under `.tools/putty-log2pcap-build`; dependencies use Cargo's normal user cache. Installation from an alternate checkout supports `scripts/setup-log-exporter.ps1 -SourcePath <directory> -RunTests`.
+The full test runner also requires Rust and uses the sibling `../putty-log2pcap/` source project. It runs Rust formatting, Clippy and tests, builds a locked release executable, installs it under `.tools/putty-log2pcap`, then runs the C/Python suites against that executable. Cargo build artifacts are under `.tools/putty-log2pcap-build`; dependencies use Cargo's normal user cache. Installation from an alternate checkout supports `scripts/setup-log-exporter.ps1 -SourcePath <directory> -RunTests`.
 
 USB uses TinyUSB **Slave/IRQ mode**, selected by `CONFIG_TINYUSB_MODE_SLAVE=y`. The revision-0 ESP32-S2 has a documented [USB DMA arbitration erratum (USB-105)](https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32s2/03-errata-description/esp32s2/usb-otg-abnormal-data-ahb-arbitration.html). Avoiding USB DMA is a mitigation for that hardware path, not proof that it caused every observed log error. The [CMake guard](../cmake/usb_transport.cmake) rejects a resolved configuration that enables DMA or fails to select Slave/IRQ, including stale generated configuration overrides. Existing checkouts must set `CONFIG_TINYUSB_MODE_SLAVE=y` and `# CONFIG_TINYUSB_MODE_DMA is not set` in each generated `sdkconfig.wifi_legacy` / `sdkconfig.wifi`, or regenerate those files from the defaults. No SDK or managed-component source patches are required. The first firmware build installs the project-local CMake used by the offline configuration tests.
 
@@ -42,7 +42,7 @@ The environment names are now `wifi` (formerly `wifi_deauth`) and `wifi_legacy` 
 
 Keep `fz-wifi`, `fz-wifi-companion`, `putty-log2pcap` and `wifi-cap2hashcat` as sibling repositories. The companion has its own C sources, manifest, scripts and tests; it is not built into this ESP32 firmware. Its default SDK is official Flipper 1.5.1 / API 88.2 with uFBT 0.2.6 and toolchain 39. Use the version matching the device when building its FAP. An outdated-app warning after a Flipper firmware upgrade requires rebuilding and reinstalling the companion against the matching SDK; older 1.4.3 devices can use an explicit `-FirmwareVersion 1.4.3`.
 
-Companion host integration tests compile this repository's actual command, service and capture sources with fake radio calls. Its recorder uses the existing read/write-before-ACK protocol over UART. A protocol change therefore needs verification in both the Windows client and [companion tests](https://github.com/securecodelabs/fz-wifi-companion-public/blob/main/docs/testing.md). The [workflow guide](flipper-companion.md) explains the separate log-export and SD-PCAP paths.
+Companion host integration tests compile this repository's actual command, service and capture sources with fake radio calls. Its recorder uses the existing read/write-before-ACK protocol over UART. A protocol change therefore needs verification in both the Windows client and [companion tests](https://github.com/securecodelabs/fz-wifi-companion/blob/main/docs/testing.md). The [workflow guide](flipper-companion.md) explains the separate log-export and SD-PCAP paths.
 
 ## Repository map
 
@@ -64,7 +64,7 @@ Companion host integration tests compile this repository's actual command, servi
 | [scripts/wifi_console.py](../scripts/wifi_console.py) | Windows CLI, transfer checks, file finalization and cleanup |
 | [scripts/terminal_capture.py](../scripts/terminal_capture.py) | Thin subprocess/JSON adapter to the separate Rust log exporter |
 | [scripts/setup-log-exporter.ps1](../scripts/setup-log-exporter.ps1) | Build/test/install `putty-log2pcap`; no global PATH changes |
-| Sibling [../putty-log2pcap](https://github.com/securecodelabs/putty-log2pcap-public/blob/main/README.md) | Separate Rust log parser, PCAP exporter, CLI and tests |
+| Sibling [../putty-log2pcap](https://github.com/securecodelabs/putty-log2pcap/blob/main/README.md) | Separate Rust log parser, PCAP exporter, CLI and tests |
 | [cmake/deauth_backend.cmake](../cmake/deauth_backend.cmake) | Exact SDK/target checks and private object linking |
 | [scripts/prepare_radio_backend.py](../scripts/prepare_radio_backend.py) | Pinned SDK object preparation without changing installed archive |
 | [scripts/verify_radio_backend.py](../scripts/verify_radio_backend.py) | Final-ELF call-path and archive-hash audit |

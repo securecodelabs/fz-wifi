@@ -5,13 +5,13 @@ projects=root.parent
 stage=root/'.tools/pcapng-integration'
 stage.mkdir(parents=True, exist_ok=True)
 out=Path(tempfile.mkdtemp(prefix='roundtrip-',dir=stage))
-writer=projects/'putty-log2pcap-public/target/release/putty-log2pcap.exe'
-converter=projects/'wifi-cap2hashcat-public/target/release/wifi-cap2hashcat.exe'
+writer=projects/'putty-log2pcap/target/release/putty-log2pcap.exe'
+converter=projects/'wifi-cap2hashcat/target/release/wifi-cap2hashcat.exe'
 header=struct.pack('<IHHIIII',0xa1b2c3d4,2,4,0,0,2319,127)
 radio=bytes.fromhex('00000f002a000000006c09800000d6')
 assert len(radio)==15
 cases=[]
-for line in (projects/'wifi-cap2hashcat-public/tests/fixtures/security-profiles.txt').read_text().splitlines():
+for line in (projects/'wifi-cap2hashcat/tests/fixtures/security-profiles.txt').read_text().splitlines():
     if line.startswith('CASE '): name=line.split()[1];frames=[]
     elif line.startswith('FRAME '):
         _,time,attempt,data=line.split();packet=radio+bytes.fromhex(data)
@@ -42,7 +42,7 @@ for name,frames in cases:
     b=subprocess.run([converter,dest],capture_output=True,text=True)
     assert a.returncode in (0,2) and b.returncode==a.returncode,(name,a.stderr,b.stderr)
     assert a.stdout==b.stdout,name
-sd=projects/'fz-wifi-companion-public/.tools/tests/sd-fixture.pcapng'
+sd=projects/'fz-wifi-companion/.tools/tests/sd-fixture.pcapng'
 report=out/'sd-report.json'
 p=subprocess.run([converter,sd,'--report',report],capture_output=True,text=True)
 assert p.returncode==2,p.stderr

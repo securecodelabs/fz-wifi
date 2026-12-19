@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Protocol](protocol.md) · [Testing](testing.md)
 
-The separate [fz-wifi-companion-public](https://github.com/securecodelabs/fz-wifi-companion-public)
+The separate [fz-wifi-companion](https://github.com/securecodelabs/fz-wifi-companion)
 application provides the Flipper UI, terminal bridge and SD recorder. The board
 firmware provides the radio and classic PCAP stream. Keep both checkouts as
 siblings under their public repository names.
