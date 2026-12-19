@@ -5,7 +5,7 @@ param(
     [switch]$RunTests
 )
 . "$PSScriptRoot\common.ps1"
-if (-not $SourcePath) { $SourcePath = Join-Path $PSScriptRoot '..\..\putty-log2pcap-public' }
+if (-not $SourcePath) { $SourcePath = Join-Path $PSScriptRoot '..\..\putty-log2pcap' }
 $manifest = Join-Path $SourcePath 'Cargo.toml'
 if (-not (Test-Path -LiteralPath $manifest -PathType Leaf)) {
     throw "Rust exporter source not found: $manifest. Supply -SourcePath for the separate putty-log2pcap project."

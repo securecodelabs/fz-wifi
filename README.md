@@ -38,14 +38,14 @@ scripts retain their existing defaults. The firmware uses Espressif32 6.10.0 and
 ESP-IDF 5.4.0; host C checks use Zig 0.14.1. Outputs are local under
 `.pio/build/<profile>/`.
 
-## Related public source checkouts
+## Related source checkouts
 
-Keep the public checkouts as siblings, using their `-public` directory names:
+Keep the related checkouts as siblings:
 
-- [fz-wifi-companion-public](https://github.com/securecodelabs/fz-wifi-companion-public): Flipper UI and SD recorder.
-- [putty-log2pcap-public](https://github.com/securecodelabs/putty-log2pcap-public): offline terminal-log exporter.
+- [fz-wifi-companion](https://github.com/securecodelabs/fz-wifi-companion): Flipper UI and SD recorder.
+- [putty-log2pcap](https://github.com/securecodelabs/putty-log2pcap): offline terminal-log exporter.
 
-The log exporter setup defaults to `../putty-log2pcap-public`; `-SourcePath`
+The log exporter setup defaults to `../putty-log2pcap`; `-SourcePath`
 selects another checkout. The exporter works independently of the board.
 
 ## Capture format and limitations
